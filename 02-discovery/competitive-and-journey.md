@@ -1,18 +1,16 @@
 # Competitive Analysis & Journey Map (Module 2)
 
 ## Responses
-- **Role, who are you solving for? (the specific user segment or profile):** An experienced delivery driver working against the clock on dozens of stops a day, often in poor weather or with weak signal.
-- **Goal, what is this user ultimately trying to achieve?:** To get through each stop as fast as possible, with the app keeping pace instead of slowing them down.
-- **Friction, the main barrier (moment of misery) stopping them from succeeding:** Standing at a doorstep in the rain, package in one hand, tapping through three screens to mark a stop delivered (BUG-2055). He’s given up and now texts his dispatcher instead.
-- **External tools, the outside platforms or tools the user is forced to use:** The phone’s text messaging, used to confirm deliveries to the dispatcher instead of marking them in the app, and a paper manifest carried as a backup in case the app fails.
-- **The process, the 3 to 5 manual steps the user takes to get the job done:** Arrive at the stop and hand over the package.
-Skip the three-screen Mark Delivered flow in the app.
-Text the dispatcher that the stop is done, for example “Stop 14 delivered.”
-Tick the stop off on the paper manifest.
-Move to the next stop, leaving the dispatcher to update the system.
-- **Core frustration, the exact moment the process feels most “broken”:** Standing at the doorstep in the rain, package in one hand, tapping through three separate screens just to confirm one delivery. A task that should take one tap holds the driver up at every stop, with downstream implications for efficiency and workload for the fleet coordinator.
-- **The evidence, a specific quote or behavior from the research that proves this:** “To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I’ve started just texting my dispatcher instead.” (Diego, delivery driver, UXR-01). The bug log backs this up: BUG-2055 rates three taps across three screens as High, calls it the top frontline complaint, and notes it “drives off-platform workarounds.”
-
-The paper manifest comes from the focus group: five of seven drivers keep one “just in case the app dies” (UXR-12). Diego doesn’t mention it himself, so in the steps it stands for typical driver behaviour rather than his own words. If you want to stick strictly to Diego, drop step 4.
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** Velocity Driver Journey.html
-https://github.com/milanperic19/pm-final-project/blob/631152bfae0b03612c6ec7726dfd2a7005ebdda9/02-discovery/Velocity%20Driver%20Journey.html
+- **Role, who are you solving for? (the specific user segment or profile):** A fleet coordinator (dispatcher) who manages drivers and routes throughout the shift, making time-critical decisions while drivers wait for answers.
+- **Goal, what is this user ultimately trying to achieve?:** To run the whole shift from one place, quickly: assigning and changing routes, keeping track of drivers and completing their shift tasks without leaving the platform.
+- **Friction, the main barrier (moment of misery) stopping them from succeeding:** The coordinator reassigns a route, but the driver doesn't see it for 10–15 minutes and drives the wrong way. Meanwhile the dashboard still shows delivered stops as "in progress," so they can't trust it. They've given up on the platform for live coordination and run the shift from a WhatsApp group instead.
+- **External tools, the outside platforms or tools the user is forced to use:** A WhatsApp group with their drivers, used as "the real system" for route changes and status updates, plus texts and calls from drivers confirming deliveries.
+- **The process, the 3 to 5 manual steps the user takes to get the job done:** Reassign the route in RouteLogic.
+Post the same change in the team WhatsApp group, because the app takes too long to deliver it and sends no alert.
+Wait for drivers to confirm on WhatsApp, then watch them change course.
+Check where stops really stand through WhatsApp and driver texts rather than the dashboard, which can be an hour behind.
+Update RouteLogic later, or leave it out of date.
+- **Core frustration, the exact moment the process feels most "broken":** Reassigning a route and watching the driver keep going the wrong way because the change hasn't reached them, while the dashboard shows stops as unfinished that were delivered an hour ago. The tool meant to coordinate the shift can't keep up with it, so every change has to be made twice.
+- **The evidence, a specific quote or behavior from the research that proves this:** "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (Fleet dispatcher, UXR-02). "Status updates from drivers lag on my dashboard. A stop shows 'in progress' when it was delivered an hour ago. I can't trust the board." (Dispatcher, night shift, UXR-09). The bug log backs this up: BUG-2044 (Critical) records reassignments taking 8–15 minutes to reach drivers with no push notification, and BUG-2072 records status changes taking 20–60 minutes to reach the dispatcher dashboard.
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** Velocity Coordinator Journey.html
+[Update with the GitHub link once the new file is committed]

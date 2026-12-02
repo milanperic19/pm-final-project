@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Velocity Coordinator Journey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a shift timeline with four moments; stacks vertically on phones */
+:root {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --fg: #1c2229;
+  --muted: #5d6670;
+  --line: #d8dbd6;
+  --accent: #d9560f;
+  --accent-soft: #fbe6d8;
+  --before: #8a939c;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191d; --surface: #1e2328; --fg: #e9ebe7; --muted: #9aa3ab;
+    --line: #333a41; --accent: #f07a36; --accent-soft: #3a2518; --before: #7c858e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191d; --surface: #1e2328; --fg: #e9ebe7; --muted: #9aa3ab;
+  --line: #333a41; --accent: #f07a36; --accent-soft: #3a2518; --before: #7c858e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 15px; line-height: 1.5;
+}
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 36px;
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1 {
+  font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.02; margin: 6px 0 10px; text-wrap: balance; letter-spacing: .01em;
+}
+h2 {
+  font-family: var(--display); font-weight: 700; font-size: 26px;
+  margin: 0 0 14px; letter-spacing: .01em;
+}
+.lede { max-width: 68ch; color: var(--muted); margin: 0; }
+.persona {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.persona > div { background: var(--surface); padding: 16px 18px; min-width: 0; }
+.label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px;
+}
+.persona p { margin: 0; }
+
+/* Route timeline */
+.route { position: relative; }
+.track {
+  position: absolute; left: 12.5%; right: 12.5%; top: 21px; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 22px);
+  border-radius: 2px;
+}
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; }
+.stage { display: flex; flex-direction: column; align-items: stretch; gap: 14px; min-width: 0; }
+.pin {
+  align-self: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--accent); color: #fff; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 22px;
+  box-shadow: 0 0 0 6px var(--bg);
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; display: flex; flex-direction: column; gap: 12px; height: 100%;
+}
+.card h3 {
+  font-family: var(--display); font-weight: 700; font-size: 24px; margin: 0;
+  line-height: 1.05; letter-spacing: .01em;
+}
+.tag {
+  font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em;
+}
+.row { display: flex; flex-direction: column; gap: 2px; }
+.row p { margin: 0; font-size: 14px; }
+.arrow { color: var(--accent); font-weight: 600; }
+.pain {
+  margin-top: auto; padding: 10px 12px; border-radius: 8px;
+  background: var(--accent-soft); font-size: 13px;
+}
+.pain .label { color: var(--accent); }
+.ref { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.before { font-size: 13px; color: var(--before); border-top: 1px dashed var(--line); padding-top: 10px; }
+.before s { text-decoration-thickness: 1px; }
+
+/* Advantages */
+.adv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.adv li { border-top: 3px solid var(--accent); padding-top: 12px; min-width: 0; }
+.adv strong { display: block; font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: .01em; margin-bottom: 4px; }
+.adv p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.note {
+  border: 1px dashed var(--line); border-radius: 10px; padding: 14px 18px;
+  font-size: 13.5px; color: var(--muted); max-width: 80ch;
+}
+.note p { margin: 0; }
+.note strong { color: var(--fg); }
+
+@media (max-width: 860px) {
+  .persona, .adv { grid-template-columns: minmax(0, 1fr); }
+  .track { left: 22px; right: auto; top: 23px; bottom: 23px; width: 4px; height: auto;
+    background: repeating-linear-gradient(180deg, var(--accent) 0 14px, transparent 14px 22px); }
+  .stages { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .stage { flex-direction: row; align-items: flex-start; }
+  .pin { align-self: flex-start; flex: none; }
+  .card { flex: 1; min-width: 0; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">RouteLogic Velocity · Future state</div>
+    <h1>The coordinator's shift, all in one place</h1>
+    <p class="lede">Velocity gives every role a home screen built around the work they do most. For coordinators, compliance, handoff and the daily report are two taps away, progress saves as they go, and live driver status stays on screen, so they can run the whole shift in RouteLogic instead of a WhatsApp group.</p>
+  </header>
+
+  <section class="persona" aria-label="Persona">
+    <div><span class="label">Persona</span><p>Fleet coordinator (dispatcher) managing drivers and routes throughout the shift, making time-critical decisions while drivers wait for answers.</p></div>
+    <div><span class="label">Goal</span><p>Run the whole shift from one place, quickly, without leaving the platform.</p></div>
+    <div><span class="label">Today's workaround</span><p>Runs the shift from a WhatsApp group, "the real system," making every change twice and checking driver status through texts.</p></div>
+  </section>
+
+  <section>
+    <h2>Four moments in the shift</h2>
+    <div class="route">
+      <div class="track" aria-hidden="true"></div>
+      <ol class="stages">
+        <li class="stage">
+          <div class="pin">1</div>
+          <div class="card">
+            <div><div class="tag">Shift start · 07:00</div><h3>Start shift</h3></div>
+            <div class="row"><span class="label">User action</span><p>Opens a coordinator home screen <span class="arrow">→</span> the whole shift in one view.</p></div>
+            <div class="row"><span class="label">Internal state</span><p>Oriented <span class="arrow">→</span> starts from the platform, not the chat thread.</p></div>
+            <div class="pain"><span class="label">Pain point addressed</span>Core actions buried under features frontline staff never use. <span class="ref">UXR-04 · UXR-11</span></div>
+            <div class="before">Before: <s>platform plus WhatsApp</s></div>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="pin">2</div>
+          <div class="card">
+            <div><div class="tag">Morning · route changes</div><h3>Assign and reassign</h3></div>
+            <div class="row"><span class="label">User action</span><p>Reassigns in the app and the driver gets an alert <span class="arrow">→</span> no repost in WhatsApp.</p></div>
+            <div class="row"><span class="label">Internal state</span><p>Confident <span class="arrow">→</span> the driver has the change before taking a wrong turn.</p></div>
+            <div class="pain"><span class="label">Pain point addressed</span>Reassignments arrive 8–15 min late with no alert. <span class="ref">BUG-2044 · UXR-02</span></div>
+            <div class="before">Before: <s>every change made twice</s></div>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="pin">3</div>
+          <div class="card">
+            <div><div class="tag">Mid-shift · interruptions</div><h3>Compliance and handoff</h3></div>
+            <div class="row"><span class="label">User action</span><p>Opens compliance in two taps and resumes after a driver message <span class="arrow">→</span> nothing lost.</p></div>
+            <div class="row"><span class="label">Internal state</span><p>In control <span class="arrow">→</span> checks on drivers without leaving the task.</p></div>
+            <div class="pain"><span class="label">Pain point addressed</span>Driver status lags and sits on a separate screen. <span class="ref">BUG-2072 · UXR-09</span></div>
+            <div class="before">Before: <s>give up and switch to WhatsApp</s></div>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="pin">4</div>
+          <div class="card">
+            <div><div class="tag">End of shift</div><h3>Close the shift</h3></div>
+            <div class="row"><span class="label">User action</span><p>Files the daily report and sees all steps logged <span class="arrow">→</span> nothing to rebuild from chat.</p></div>
+            <div class="row"><span class="label">Internal state</span><p>Assured <span class="arrow">→</span> the platform record matches what happened.</p></div>
+            <div class="pain"><span class="label">Pain point addressed</span>Shift history scattered across WhatsApp and texts. <span class="ref">UXR-02 · UXR-01</span></div>
+            <div class="before">Before: <s>chat logs as the real record</s></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it beats the WhatsApp group</h2>
+    <ul class="adv">
+      <li><strong>One place, not two</strong><p>Each change is made once in RouteLogic and reaches drivers there.</p></li>
+      <li><strong>An auditable record</strong><p>Changes and checks are tied to stops and timestamps, not buried in a chat thread.</p></li>
+      <li><strong>Complete data for managers</strong><p>Reporting reflects what actually happened, which strengthens the case at renewal.</p></li>
+    </ul>
+  </section>
+
+  <aside class="note">
+    <p><strong>Scope note:</strong> stages 1, 3 and 4 come from the coordinator home screen. Driver alerts in stage 2 ship alongside it, but the underlying sync delays (BUG-2044, BUG-2072) still need backend fixes.</p>
+  </aside>
+</div>
+
+</body></html>
