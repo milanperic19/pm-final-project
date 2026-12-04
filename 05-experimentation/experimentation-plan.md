@@ -10,9 +10,9 @@
 | Baseline rate | 18% of coordinators currently complete the full workflow. |
 | Guardrail metric | Manager satisfaction with Compliance and Reporting. |
 | Guardrail boundary | Manager CSAT must not fall more than 0.2 points: Compliance must stay at 3.7 or above (from 3.9), and Reporting at 4.3 or above (from 4.5). |
-| Second guardrail | Coordinator satisfaction with Core Dispatch must not fall below 3.9 (from 4.1). |
+| Second guardrail | Route assignment completion: must stay within 5 points of control (baseline 71%). Dispatch is already a friction point, taking twice the benchmark, so the dashboard must not make it worse. |
 | Minimum Detectable Effect | +15 pts (18% → 33%). This is the minimum lift that keeps the 50% GA target realistic |
-| Sample size per arm | 32 |
+| Sample size per arm | 132 |
 | Traffic split | 50/50 |
 | Test duration | 2 weeks |
 | Significance threshold | 5% |
