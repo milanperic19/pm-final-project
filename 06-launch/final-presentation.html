@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My product, Product Management Foundations Final Project</title>
+<style>
+/* Layout: a slide deck, one section per slide; long slides scroll inside the frame; fixed control bar at the bottom */
+:root{
+  --bg:#07162C;
+  --bg-2:#0b1f3d;
+  --fg:#ffffff;
+  --muted:rgba(255,255,255,0.72);
+  --faint:rgba(255,255,255,0.50);
+  --line:rgba(255,255,255,0.10);
+  --card:rgba(255,255,255,0.04);
+  --card-2:rgba(255,255,255,0.07);
+  --acc:#a78bfa;
+  --font:'Saans',-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.55;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(167,139,250,0.14) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none;z-index:0}
+a{color:var(--acc)}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.01em}
+
+/* Deck */
+.deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+.frame{max-width:1180px;margin:0 auto;padding-block:56px 32px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.center{min-height:calc(100vh - 84px);display:flex;flex-direction:column;justify-content:center}
+
+/* Title slide */
+.hero{text-align:center;align-items:center}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:0.16em;text-transform:uppercase;color:var(--acc);background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.40);border-radius:999px;padding:6px 14px;margin-bottom:28px}
+.hero h1{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;margin-bottom:36px;background:linear-gradient(135deg,#ffffff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:800;font-size:15px}
+.cta:focus-visible,.nav button:focus-visible,.toc a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Section intro */
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.intro h2{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;margin-bottom:18px;max-width:14ch;text-wrap:balance}
+.lede{color:var(--muted);font-size:clamp(17px,1.6vw,21px);max-width:720px;margin:0 0 40px}
+.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.toc a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--col);border-radius:12px;padding:14px 16px;height:100%;transition:background .2s}
+.toc a:hover{background:var(--card-2)}
+.toc .t-num{font-size:11px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:var(--col)}
+.toc .t-name{font-size:15px;font-weight:700;line-height:1.3}
+
+/* Module slides */
+.m-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.m-num{font-size:12px;font-weight:900;letter-spacing:0.16em;text-transform:uppercase;color:var(--col);margin-bottom:8px}
+.m-name{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.08;text-wrap:balance}
+.m-bar{flex:none;width:72px;height:6px;border-radius:3px;background:var(--col);margin-bottom:10px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.block{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;min-width:0}
+.block.wide{grid-column:1/-1}
+.block h4{font-size:12px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--col);margin-bottom:14px}
+.qa{display:flex;flex-direction:column;gap:14px}
+.q{font-size:12.5px;font-weight:700;color:var(--faint);margin-bottom:3px;line-height:1.4}
+.a{font-size:15px;margin:0}
+.block p{font-size:15px;margin:0 0 10px}
+.block p:last-child{margin-bottom:0}
+.steps{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps p{margin:0;padding-left:14px;border-left:2px solid var(--col);font-size:15px}
+.cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.callout{background:rgba(255,255,255,0.06);border-left:3px solid var(--col);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px}
+.decision{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.decision p{margin:0;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.05);font-size:15px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kv>div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px;min-width:0}
+.kv>div:nth-last-child(-n+2){border-bottom:0}
+.kv .k{color:var(--faint);font-weight:700;background:rgba(255,255,255,0.03)}
+.kv .hd{font-size:11px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--col);background:rgba(255,255,255,0.05)}
+
+/* Scoring table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{font-size:11px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--col);text-align:left;padding:11px 14px;background:rgba(255,255,255,0.05);border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:center;font-weight:700}
+th.num{text-align:center}
+td.feat{font-weight:700;min-width:200px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.q-qw{background:rgba(52,211,153,0.16);color:#6ee7b7}
+.q-mp{background:rgba(96,165,250,0.18);color:#93c5fd}
+.q-fi{background:rgba(255,255,255,0.10);color:#d1d5db}
+.q-ts{background:rgba(248,113,113,0.16);color:#fca5a5}
+.d-now{color:#6ee7b7;font-weight:800}
+.d-next{color:#93c5fd;font-weight:800}
+.d-later{color:#d1d5db;font-weight:800}
+.d-cut{color:#fca5a5;font-weight:800}
+
+/* Roadmap lanes */
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lane{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:16px;min-width:0;border-top:3px solid var(--lc)}
+.lane h4{font-size:12px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;color:var(--lc);margin-bottom:12px}
+.lane ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lane li{font-size:14px;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px 12px}
+
+/* Numbered list cards */
+.nlist{display:flex;flex-direction:column;gap:10px}
+.nlist p{margin:0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.05);font-size:15px}
+.plain p{padding:8px 0 8px 14px;border-left:2px solid var(--line);margin:0 0 6px}
+
+/* Insights */
+.in-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.in-card{background:var(--card);border:1px solid rgba(255,255,255,0.10);border-top:4px solid var(--col);border-radius:14px;padding:24px 26px;min-width:0}
+.in-label{font-size:12px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:var(--col);margin-bottom:12px}
+.in-card p{margin:0;font-size:16px;font-weight:500;line-height:1.6}
+
+/* Control bar */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));background:rgba(7,22,44,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.nav .foot{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav .dots{display:flex;gap:6px;margin-left:auto}
+.nav .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.22);border:0;padding:0;cursor:pointer}
+.nav .dot[aria-current="true"]{background:var(--acc);width:22px;border-radius:4px}
+.nav .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.nav button.arrow{font:inherit;font-size:18px;line-height:1;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.nav button.arrow:hover{background:var(--card-2)}
+.nav button.arrow:disabled{opacity:.35;cursor:default}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:6;transition:width .35s ease}
+
+@media(max-width:900px){
+  .blocks,.cols-2,.in-grid,.toc{grid-template-columns:minmax(0,1fr)}
+  .lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .kv>div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .kv>div:last-child{border-bottom:0}
+  .m-bar{display:none}
+  .nav .dots{display:none}
+  .nav .count{margin-left:auto}
+}
+@media(max-width:560px){
+  .lanes{grid-template-columns:minmax(0,1fr)}
+  .frame{padding-block:40px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slide,.slide.active,.progress{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main class="deck" id="deck">
+
+<!-- 1 · Title -->
+<section class="slide" id="s1" aria-label="Title">
+  <div class="frame center hero">
+    <span class="badge">Product Management Foundations &middot; Final Project</span>
+    <h1>My product</h1>
+    <div><a class="cta" href="https://github.com/milanperic19/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a></div>
+  </div>
+</section>
+
+<!-- 2 · The product -->
+<section class="slide intro" id="s2" aria-label="The product">
+  <div class="frame center">
+    <div class="eyebrow">The product</div>
+    <h2>From problem to launch</h2>
+    <p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
+    <ul class="toc">
+      <li><a href="#s3" style="--col:#34d399"><span class="t-num">1 &middot; Module 1</span><span class="t-name">Problem Hook &amp; Value Proposition</span></a></li>
+      <li><a href="#s4" style="--col:#34d399"><span class="t-num">1 &middot; Module 3</span><span class="t-name">Data-Backed Hypothesis</span></a></li>
+      <li><a href="#s5" style="--col:#22d3ee"><span class="t-num">2 &middot; Module 2</span><span class="t-name">Competitive Analysis &amp; Journey Map</span></a></li>
+      <li><a href="#s6" style="--col:#60a5fa"><span class="t-num">3 &middot; Module 4</span><span class="t-name">Roadmap, PRD &amp; Prototype</span></a></li>
+      <li><a href="#s7" style="--col:#3b82f6"><span class="t-num">4 &middot; Module 5</span><span class="t-name">Experimentation Plan</span></a></li>
+      <li><a href="#s8" style="--col:#818cf8"><span class="t-num">5 &middot; Module 6</span><span class="t-name">GTM Launch Plan &amp; Success Dashboard</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 · Module 1 -->
+<section class="slide" id="s3" style="--col:#34d399" aria-label="Module 1">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">1 &middot; Module 1</div><h2 class="m-name">Problem Hook &amp; Value Proposition</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block wide">
+        <h4>Responses</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):</div><p class="a">RouteLogic</p></div>
+            <div><div class="q">Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:</div><p class="a">We could see increased customer churn (especially with large enterprise accounts), which would result in a decreased market share as users turn to leaner competitors that manage to position themselves as leaders in the market. The extensiveness of the feature list becomes less important as the buyers start comparing providers not based on the list of features but on how fast the provider enables daily work to get done.</p></div>
+            <div><div class="q">Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:</div><p class="a">The customers are then likely using a variety of other tools (or one tool, from a competitor?) to get their key work done. Eventually, they will turn to tools that better serve their key needs, eroding RouteLogic platform&#39;s value.</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Problem hook, summarize the business risk and user pain into one urgent sentence.:</div><p class="a callout">Our most powerful product has become our slowest one, as frontline users shift to other tools to avoid the complexity of our platform, and we are at risk of losing our enterprise accounts to leaner competitors.</p></div>
+            <div><div class="q">Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:</div><p class="a">RouteLogic Velocity gives every role a home screen built around the work they do most. Drivers start routes and mark stops delivered in one tap, making the app faster than texting dispatch, and dispatchers get a board they can trust. Enterprise reporting and compliance stay in the product for the roles that need them, out of the way for those that don’t. We need to launch now: our largest customer is already trialling a leaner competitor.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block wide">
+        <h4>Cold-read your own hook</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:</div><p class="a">Considering increased churn risk due to decreasing platform usage and product-market (mis)fit, velocity initiatives founded on and informed by user research are essential if the company wants to maintain its competitive positioning.</p></div>
+            <div><div class="q">Is the moment of misery a systemic problem or just an edge case?:</div><p class="a">If the platform usage is consistently low or decreasing and the enterprise account described in this task is a good representation of our typical user, then it is a systemic problem. If the enterprise user&#39;s behaviour does not match the behavior of all our other users, then it could be an edge case. This should be validated through user interviews and usage analysis.</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:</div><p class="a">The proposition aims to directly link the user&#39;s needs with the platform&#39;s features, to shape how these are delivered to and accessed by the customer. It aims to solve the problem by a) analysing usage and custome patterns to identify key features and b) using this to reorganise spaces on the platform based on key jobs to be done, so that the platform is calibrated to the needs of those who use it the most.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Module 3 -->
+<section class="slide" id="s4" style="--col:#34d399" aria-label="Module 3">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">1 &middot; Module 3</div><h2 class="m-name">Data-Backed Hypothesis</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block wide">
+        <h4>Pre-work · Hypothesis check</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Role , who you are solving for (from M2):</div><p class="a">A fleet coordinator (dispatcher) who manages drivers and routes throughout the shift, making time-critical decisions while drivers wait for answers.</p></div>
+            <div><div class="q">Goal , what this user is ultimately trying to achieve:</div><p class="a">To run the whole shift from one place, quickly, without leaving the platform.</p></div>
+            <div><div class="q">Friction / moment of misery , the specific pain blocking their goal:</div><p class="a">The coordinator reassigns a route, but the driver doesn&#39;t see it for 10–15 minutes and drives the wrong way, while the dashboard shows delivered stops as &quot;in progress.&quot; They&#39;ve given up on the platform for live coordination and run the shift from a WhatsApp group instead.</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Current workaround , the external tool or manual process they rely on (M2):</div><p class="a">A WhatsApp group with their drivers, used as &quot;the real system&quot; for route changes and status updates, plus texts and calls from drivers. Every change is made twice: once in RouteLogic, once in WhatsApp.</p></div>
+            <div><div class="q">Problem Hook , your one-sentence framing of the business crisis (M1):</div><p class="a">Our most powerful product has become our slowest one, as frontline users shift to other tools to avoid the complexity of our platform, and we are at risk of losing our enterprise accounts to leaner competitors.</p></div>
+            <div><div class="q">Value Proposition , the outcome your initiative promised to deliver (M1):</div><p class="a">Velocity gives every role a home screen built around the work they do most. Coordinators run their whole shift in one place, with compliance, handoff and reporting a tap away and live driver status always on screen, instead of working around the platform on WhatsApp. Enterprise reporting and compliance stay in the product for the roles that need them, out of the way for those that don&#39;t. We need to launch now: our largest customer is already trialling a leaner competitor.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block wide">
+        <h4>Read your data snapshots</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:</div><p class="a">Not applicable (StreamLine path; I followed the RouteLogic path).</p></div>
+            <div><div class="q">Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:</div><p class="a">Not applicable (StreamLine path; I followed the RouteLogic path).</p></div>
+            <div><div class="q">Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:</div><p class="a">Not applicable (StreamLine path; I followed the RouteLogic path).</p></div>
+            <div><div class="q">Does the low adoption confirm your persona is burdened by tools they don&#39;t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:</div><p class="a">Yes. Coordinators rely on three core features (Live Dispatch Board 91%, Route Optimizer 85%, Compliance Checklist 77%) and barely use the rest, such as Financial Reporting (8%) and AI ETAs (23%), which supports the clutter described in the interviews. The 42% scheduling adoption matters too: it&#39;s one of several signals, along with a low satisfaction score (2.6 out of 5) and slow route assignment, that planning and dispatching the shift doesn&#39;t work well for coordinators. Compliance tells a different story: coordinators use it heavily but rate it poorly, so it&#39;s a burden they can&#39;t avoid rather than a tool they ignore.</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:</div><p class="a">Yes. Coordinators run their shift through WhatsApp because the platform is too slow, and the data shows the friction starts with dispatch itself. Assigning routes takes 8.2 minutes against a 4-minute benchmark, and completion drops from 94% to 71% at that step, a drop as large as the one at compliance. That matches the dispatcher who keeps a WhatsApp group because reassigned routes take 10–15 minutes to reach drivers. After route assignment, completion keeps falling through compliance checks, shift handoffs and daily reports (the last step, which only 18% reach), each taking 2.5 to 5 times the benchmark. The one gap: compliance is the biggest bottleneck, but no interview mentions it directly, so what coordinators do instead is still an assumption to validate.</p></div>
+            <div><div class="q">Look at the CSAT heatmap. Which specific cell most directly maps to your persona&#39;s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:</div><p class="a">Overall, there&#39;s strong evidence that the app is slow and complex, and the problem runs across customer segments. For coordinators, it increases the time lost on tasks in the app, which drives growing dissatisfaction and the use of workarounds. The cell that best captures this is Coordinators × Compliance: coordinators give it one of their lowest ratings (2.2), it&#39;s where many stop using the platform, and it takes the longest of any step, which makes it one of the main points of friction. Scheduling (2.6) is also rated weak by coordinators, which supports the wider picture that planning and dispatching the shift is a second source of friction. The NPS trend shows why this is urgent. Coordinators have gone from promoters to detractors in two years (+18 to −12), and complexity is now the main reason accounts leave. That confirms my hook: our most powerful product has become the hardest to use, and every month we wait we risk losing more accounts to leaner competitors.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block wide">
+        <h4>Step 3 · Craft your hypothesis</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:</div><p class="a">&quot;I reassign a route and the driver doesn&#39;t see it for ten, fifteen minutes… We keep a WhatsApp group as the real system.&quot; (Fleet dispatcher, UXR-02). Coordinators rely on WhatsApp because the platform is too slow for time-critical work.</p></div>
+            <div><div class="q">Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:</div><p class="a">From dispatch onwards, every step takes far longer than it should. Route assignment takes twice the benchmark (8.2 vs 4 minutes) and loses almost a quarter of coordinators (94% → 71%). Compliance checks, shift handoffs and daily reports then take 2.5 to 5 times the benchmark, and only 18% of coordinators complete all of them. Coordinators also rate these areas poorly: compliance 2.2 out of 5, scheduling 2.6 and reporting 1.3, and only 42% use the scheduling module. Coordinator NPS has fallen from +18 to −12.</p></div>
+            <div><div class="q">Persona , role, goal, and the friction you confirmed in the reconciliation steps:</div><p class="a">A fleet coordinator who manages drivers and routes throughout the shift. They want to run the whole shift in one place, quickly. In the app they get stuck twice: dispatching and reassigning routes is slow and changes don&#39;t reach drivers in time, and the steps that follow, especially compliance checks and shift handoffs, are slower still, so they turn to WhatsApp. Moment of misery: just after assigning routes, the coordinator spends almost 15 minutes logging compliance checks that should take 3, while drivers message in and the dashboard falls behind. With handoff and reporting still to do, they give up on the app and run the rest of the shift from WhatsApp.</p></div>
+            <div><div class="q">Problem you are solving , one sentence describing the specific friction this initiative removes:</div><p class="a callout">Dispatching routes and the shift tasks that follow, especially compliance checks and handoffs, are so slow and complex that coordinators abandon the app and run their shift from WhatsApp.</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:</div><p class="a">Our main goal is for more coordinators to complete their whole daily workflow in RouteLogic, not just route assignment. Today only 18% get to the end; most drop off soon after assigning routes and switch to WhatsApp and other tools for compliance, handoffs and reporting. When coordinators can finish all their essential tasks in our platform, they no longer need workarounds, and they no longer have a reason to look at competitors. That&#39;s where the commercial impact comes from: 4 of 5 churned accounts cite complexity, so raising end-to-end completion directly reduces our biggest churn driver and protects enterprise renewals.</p></div>
+            <div><div class="q">Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:</div><p class="a">End-to-end workflow completion among coordinators (compliance, handoff and daily report), from 18% to at least 33% in the pilot and 50% at GA. Supported by step-level completion rates and time per step falling toward benchmark (compliance 14.6 → 3 minutes, handoff 11.3 → 4.5, reporting 9.7 → 3).</p></div>
+            <div><div class="q">Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:</div><p class="a">Manager satisfaction with Compliance (3.9) and Reporting (4.5), and adoption of these features, must not drop. Managers are the buyers, and simplifying the workflow for coordinators mustn&#39;t reduce the data or quality they rely on.</p></div>
+            <div><div class="q">Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:</div><p class="a">A 4-week pilot with 3 coordinator accounts: 2 weeks to build the Velocity coordinator dashboard, then a 2-week A/B test with a stop check at day 7 for adoption, data loss and guardrail breaches.</p>
+              <div class="decision">
+                <p>Scale if end-to-end completion rises by at least 15 points (18% → 33%) at p &lt; 0.05, with the guardrails holding.</p>
+                <p>Iterate if completion improves but by less than 15 points: keep the dashboard and bring forward the faster compliance form, since that would mean reaching the steps isn&#39;t the only barrier; the form itself is.</p>
+                <p>Kill if completion doesn&#39;t improve or a guardrail is breached.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="block wide">
+        <div class="q">Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:</div>
+        <p class="a callout" style="font-size:17px">We believe that giving fleet coordinators the Velocity dashboard, with compliance, handoff and the daily report two taps away, unused features hidden, progress saved automatically and live driver status always visible, will lead them to finish their whole shift in RouteLogic instead of switching to WhatsApp after assigning routes. We&#39;ll know we&#39;re right when end-to-end workflow completion rises from 18% to at least 33% in the pilot (and 50% at GA), without manager satisfaction with compliance or reporting dropping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Module 2 -->
+<section class="slide" id="s5" style="--col:#22d3ee" aria-label="Module 2">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">2 &middot; Module 2</div><h2 class="m-name">Competitive Analysis &amp; Journey Map</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block">
+        <h4>Responses</h4>
+        <div class="qa">
+          <div><div class="q">Role, who are you solving for? (the specific user segment or profile):</div><p class="a">A fleet coordinator (dispatcher) who manages drivers and routes throughout the shift, making time-critical decisions while drivers wait for answers.</p></div>
+          <div><div class="q">Goal, what is this user ultimately trying to achieve?:</div><p class="a">To run the whole shift from one place, quickly: assigning and changing routes, keeping track of drivers and completing their shift tasks without leaving the platform.</p></div>
+          <div><div class="q">Friction, the main barrier (moment of misery) stopping them from succeeding:</div><p class="a">The coordinator reassigns a route, but the driver doesn&#39;t see it for 10–15 minutes and drives the wrong way. Meanwhile the dashboard still shows delivered stops as &quot;in progress,&quot; so they can&#39;t trust it. They&#39;ve given up on the platform for live coordination and run the shift from a WhatsApp group instead.</p></div>
+          <div><div class="q">External tools, the outside platforms or tools the user is forced to use:</div><p class="a">A WhatsApp group with their drivers, used as &quot;the real system&quot; for route changes and status updates, plus texts and calls from drivers confirming deliveries.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="qa">
+          <div><div class="q">The process, the 3 to 5 manual steps the user takes to get the job done:</div>
+            <div class="steps">
+              <p>Reassign the route in RouteLogic.</p>
+              <p>Post the same change in the team WhatsApp group, because the app takes too long to deliver it and sends no alert.</p>
+              <p>Wait for drivers to confirm on WhatsApp, then watch them change course.</p>
+              <p>Check where stops really stand through WhatsApp and driver texts rather than the dashboard, which can be an hour behind.</p>
+              <p>Update RouteLogic later, or leave it out of date.</p>
+            </div>
+          </div>
+          <div><div class="q">Core frustration, the exact moment the process feels most &quot;broken&quot;:</div><p class="a callout">Reassigning a route and watching the driver keep going the wrong way because the change hasn&#39;t reached them, while the dashboard shows stops as unfinished that were delivered an hour ago. The tool meant to coordinate the shift can&#39;t keep up with it, so every change has to be made twice.</p></div>
+        </div>
+      </div>
+      <div class="block wide">
+        <div class="qa">
+          <div><div class="q">The evidence, a specific quote or behavior from the research that proves this:</div><p class="a">&quot;I reassign a route and the driver doesn&#39;t see it for ten, fifteen minutes. By then they&#39;ve driven the wrong way. We keep a WhatsApp group as the real system.&quot; (Fleet dispatcher, UXR-02). &quot;Status updates from drivers lag on my dashboard. A stop shows &#39;in progress&#39; when it was delivered an hour ago. I can&#39;t trust the board.&quot; (Dispatcher, night shift, UXR-09). The bug log backs this up: BUG-2044 (Critical) records reassignments taking 8–15 minutes to reach drivers with no push notification, and BUG-2072 records status changes taking 20–60 minutes to reach the dispatcher dashboard.</p></div>
+          <div><div class="q">Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):</div><p class="a">Velocity Coordinator Journey.html</p><p class="a" style="color:var(--muted)">[Update with the GitHub link once the new file is committed]</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Module 4 -->
+<section class="slide" id="s6" style="--col:#60a5fa" aria-label="Module 4">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">3 &middot; Module 4</div><h2 class="m-name">Roadmap, PRD &amp; Prototype</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block wide">
+        <h4>Feature Roadmap, Module 4 · RouteLogic Velocity</h4>
+        <p><strong>Team:</strong> 2 engineers + 1 designer + 1 CS lead</p>
+      </div>
+      <div class="block wide">
+        <h4>Strategic anchors</h4>
+        <div class="cols-2">
+          <div class="qa">
+            <div><div class="q">Persona:</div><p class="a">A fleet coordinator who manages drivers and routes throughout the shift.</p></div>
+            <div><div class="q">Primary metric:</div><p class="a">End-to-end workflow completion among coordinators, from 18% to 50%. Supported by step-level completion rates and time per step falling toward benchmark (compliance 14.6 → 3 minutes, handoff 11.3 → 4.5, reporting 9.7 → 3).</p></div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Moment of misery:</div><p class="a">Just after assigning routes, the coordinator spends almost 15 minutes logging compliance checks that should take 3, while drivers message in and the dashboard falls behind. With handoff and reporting still to do, they give up on the app and run the rest of the shift from WhatsApp. This follows slow dispatch: assigning routes already takes twice the benchmark and loses almost a quarter of coordinators.</p></div>
+            <div><div class="q">Guardrail:</div><p class="a">Manager satisfaction with Compliance (3.9) and Reporting (4.5) and adoption of these features must not drop. Managers are the buyers, and simplifying compliance for coordinators mustn&#39;t reduce the data or quality they rely on.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block wide">
+        <h4>Scoring</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th class="num">Value</th><th class="num">Effort</th><th>Quadrant</th><th>Decision</th><th>Rationale</th></tr></thead>
+            <tbody>
+              <tr><td class="feat">B1 One-Click Compliance Checklist</td><td class="num">5</td><td class="num">4</td><td><span class="pill q-mp">Major Project</span></td><td class="d-next">Next</td><td>Addresses directly the moment of misery, likely more demanding to build</td></tr>
+              <tr><td class="feat">B2 Smart Daily Report Auto-Fill</td><td class="num">4</td><td class="num">4</td><td><span class="pill q-mp">Major Project</span></td><td class="d-next">Next</td><td>Closes the final workflow step, but AI accuracy for a report managers rely on needs time to get right.</td></tr>
+              <tr><td class="feat">B3 Shift Handoff Wizard</td><td class="num">4</td><td class="num">3</td><td><span class="pill q-mp">Major Project</span></td><td class="d-next">Next</td><td>Handoff is where completion drops to 31%; a guided flow builds on what B4 simplifies.</td></tr>
+              <tr><td class="feat">B4 Mobile-First Coordinator Dashboard</td><td class="num">5</td><td class="num">2</td><td><span class="pill q-qw">Quick Win</span></td><td class="d-now">Now</td><td>Puts dispatch, compliance and handoff two taps away in the existing app, speeding up every step. Probably relatively simple to build if it&#39;s in the existing app.</td></tr>
+              <tr><td class="feat">B5 Step Progress Indicator</td><td class="num">2</td><td class="num">1</td><td><span class="pill q-fi">Fill-In</span></td><td class="d-later">Later</td><td>Shows coordinators where they are but saves no time. Cheap polish if the quick wins ship early.</td></tr>
+              <tr><td class="feat">B6 Driver Alert Notifications</td><td class="num">4</td><td class="num">1</td><td><span class="pill q-qw">Quick Win</span></td><td class="d-now">Now</td><td>Route assignment takes twice the benchmark, and changes reach drivers 8–15 minutes late. Alerts remove the main reason coordinators repost changes in WhatsApp.</td></tr>
+              <tr><td class="feat">B7 Contextual AI ETA Display</td><td class="num">1</td><td class="num">3</td><td><span class="pill q-ts">Time Sinker</span></td><td class="d-cut">Cut</td><td>11% adoption and no link to the coordinator workflow.</td></tr>
+              <tr><td class="feat">B8 Fleet Analytics Manager View</td><td class="num">1</td><td class="num">5</td><td><span class="pill q-ts">Time Sinker</span></td><td class="d-cut">Cut</td><td>Serves managers, who already rate Reporting 4.5; does nothing for coordinators.</td></tr>
+              <tr><td class="feat">B9 Compliance Audit Trail Export</td><td class="num">1</td><td class="num">2</td><td><span class="pill q-fi">Fill-In</span></td><td class="d-later">Later</td><td>A regulator and manager need, not coordinator friction.</td></tr>
+              <tr><td class="feat">B10 In-App Coordinator Training</td><td class="num">2</td><td class="num">2</td><td><span class="pill q-fi">Fill-In</span></td><td class="d-later">Later</td><td>It would be useful and not demanding, but knowledge of the app is not a barrier.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="block wide">
+        <div class="lanes">
+          <div class="lane" style="--lc:#6ee7b7"><h4>NOW, Pilot (4 weeks, 3 accounts)</h4><ul>
+            <li><strong>B4 Mobile-First Coordinator Dashboard</strong>, Puts dispatch, compliance and handoff two taps away in the existing app, speeding up every step. Probably relatively simple to build if it&#39;s in the existing app.</li>
+            <li><strong>B6 Driver Alert Notifications</strong>, Route assignment takes twice the benchmark, and changes reach drivers 8–15 minutes late. Alerts remove the main reason coordinators repost changes in WhatsApp.</li>
+          </ul></div>
+          <div class="lane" style="--lc:#93c5fd"><h4>NEXT, GA Release (weeks 5-8)</h4><ul>
+            <li><strong>B1 One-Click Compliance Checklist</strong>, Addresses directly the moment of misery, likely more demanding to build</li>
+            <li><strong>B2 Smart Daily Report Auto-Fill</strong>, Closes the final workflow step, but AI accuracy for a report managers rely on needs time to get right.</li>
+            <li><strong>B3 Shift Handoff Wizard</strong>, Handoff is where completion drops to 31%; a guided flow builds on what B4 simplifies.</li>
+          </ul></div>
+          <div class="lane" style="--lc:#d1d5db"><h4>LATER, backlog</h4><ul>
+            <li><strong>B5 Step Progress Indicator</strong>, Shows coordinators where they are but saves no time. Cheap polish if the quick wins ship early.</li>
+            <li><strong>B9 Compliance Audit Trail Export</strong>, A regulator and manager need, not coordinator friction.</li>
+            <li><strong>B10 In-App Coordinator Training</strong>, It would be useful and not demanding, but knowledge of the app is not a barrier.</li>
+          </ul></div>
+          <div class="lane" style="--lc:#fca5a5"><h4>✂ Cut List</h4><ul>
+            <li><strong>B7 Contextual AI ETA Display</strong>, 11% adoption and no link to the coordinator workflow.</li>
+            <li><strong>B8 Fleet Analytics Manager View</strong>, Serves managers, who already rate Reporting 4.5; does nothing for coordinators.</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Module 5 -->
+<section class="slide" id="s7" style="--col:#3b82f6" aria-label="Module 5">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">4 &middot; Module 5</div><h2 class="m-name">Experimentation Plan</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block">
+        <h4>Parameters</h4>
+        <div class="kv">
+          <div class="k hd">Parameter</div><div class="hd">Decision</div>
+          <div class="k">Feature under test</div><div>B4: Mobile-First Coordinator Dashboard</div>
+          <div class="k">Persona</div><div>Fleet coordinator (dispatcher) who manages drivers and routes throughout the shift.</div>
+          <div class="k">Expected outcome</div><div>Coordinators complete compliance, handoff and the daily report in RouteLogic instead of dropping out after route assignment and switching to WhatsApp.</div>
+          <div class="k">Primary success metric</div><div>End-to-end workflow completion: the share of coordinator shifts where compliance, handoff and the daily report are all completed in the app.</div>
+          <div class="k">Baseline rate</div><div>18% of coordinators currently complete the full workflow.</div>
+          <div class="k">Guardrail metric</div><div>Manager satisfaction with Compliance and Reporting.</div>
+          <div class="k">Guardrail boundary</div><div>Manager CSAT must not fall more than 0.2 points: Compliance must stay at 3.7 or above (from 3.9), and Reporting at 4.3 or above (from 4.5).</div>
+          <div class="k">Second guardrail</div><div>Route assignment completion: must stay within 5 points of control (baseline 71%). Dispatch is already a friction point, taking twice the benchmark, so the dashboard must not make it worse.</div>
+          <div class="k">Minimum Detectable Effect</div><div>+15 pts (18% → 33%). This is the minimum lift that keeps the 50% GA target realistic</div>
+          <div class="k">Sample size per arm</div><div>132</div>
+          <div class="k">Traffic split</div><div>50/50</div>
+          <div class="k">Test duration</div><div>2 weeks</div>
+          <div class="k">Significance threshold</div><div>5%</div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Control vs. Variant</h4>
+        <div class="qa">
+          <div><div class="q">Control (A):</div><p class="a">Coordinators use the current RouteLogic app, unchanged. After assigning routes, they dig through menus to reach compliance, handoff and the daily report, alongside features they don&#39;t use (financial reporting, AI ETAs, manager analytics). Progress isn&#39;t saved if they&#39;re interrupted, and driver status sits on a separate screen.</p>
+            <p class="a callout">Moment of misery: just after assigning routes, the coordinator spends almost 15 minutes on compliance checks that should take 3, while drivers message in and the dashboard falls behind. With handoff and reporting still to do, they give up and run the rest of the shift from WhatsApp.</p>
+            <p class="a" style="margin-top:12px">What it produces: 94% load the fleet view and 71% assign routes, but only 48% log compliance (14.6 min against a 3-min benchmark), 31% complete handoff (11.3 min against 4.5) and 18% file the daily report (9.7 min against 3).</p>
+          </div>
+          <div><div class="q">Variant (B):</div><p class="a">Replace the coordinator&#39;s starting screen with a coordinator dashboard in the existing app. It puts compliance, handoff and the daily report two taps away, hides features coordinators don&#39;t use, saves progress automatically so they can resume where they stopped, and keeps live driver status on every screen. Compliance fields, data and everything managers see are unchanged.</p></div>
+          <div><div class="q">Held constant (isolation check):</div><p class="a">App version and backend, compliance, handoff and report fields, manager reporting views, Route Optimizer and route assignment, sync speed, notifications (B6 driver alerts are on for both groups), onboarding and support are all identical between groups. Both groups come from the same 3 accounts, randomised by team so both coordinators in a handoff are in the same group. The only difference a coordinator can perceive is the dashboard.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Module 6 -->
+<section class="slide" id="s8" style="--col:#818cf8" aria-label="Module 6">
+  <div class="frame">
+    <div class="m-head"><div><div class="m-num">5 &middot; Module 6</div><h2 class="m-name">GTM Launch Plan &amp; Success Dashboard</h2></div><span class="m-bar"></span></div>
+    <div class="blocks">
+      <div class="block">
+        <h4>GTM Launch Plan, RouteLogic (B2B)</h4>
+        <div class="kv">
+          <div class="k hd">Field</div><div class="hd">Value</div>
+          <div class="k">Feature</div><div>B4: Mobile-First Coordinator Dashboard (RouteLogic Velocity)</div>
+          <div class="k">Goal</div><div>Engagement</div>
+          <div class="k">Launch tier</div><div>M, Targeted</div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Launch Tier</h4>
+        <p><strong>M, Targeted</strong>, Velocity is for existing customers, not new ones. The audience is coordinators and ops managers at accounts we already serve, and we can reach them directly, so multi-channel reach would be wasted effort. The revenue impact is still high: complexity is the churn reason for 4 of 5 lost accounts, and our largest customer is trialling a competitor .Saying nothing would leave coordinators on other tools and would put renewals at risk, so the launch has to be targeted and deliberate, not minimal.</p>
+      </div>
+      <div class="block wide">
+        <h4>Goal &amp; Audience</h4>
+        <div class="cols-2">
+          <div><div class="q">Goal:</div><p class="a">Engagement, Coordinators already use RouteLogic but drop out after assigning routes: only 18% complete the full workflow, and the rest switch to tools like WhatsApp. Velocity&#39;s job is to bring them back into the app for compliance, handoff and reporting. Complexity is now the reason most churning accounts give for leaving, and our largest customer is trialling a competitor, so getting deeper use from existing customers matters more right now than reaching new ones.</p></div>
+          <div><div class="q">Target audience:</div><p class="a">Primary: fleet coordinators (dispatchers) at existing RouteLogic accounts, starting with the 3 pilot accounts and then all current customers at GA.</p><p class="a" style="margin-top:10px">Secondary: operations managers at enterprise accounts coming up for renewal, especially the account trialling a competitor. They need to see that their coordinators are now using the product fully.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Channels</h4>
+        <div class="nlist">
+          <p>1. <strong>Owned: In-app launch: coordinators land on the new dashboard with a short &quot;What&#39;s new&quot; walkthrough. This reaches them at the moment they&#39;d otherwise abandon the workflow.</strong></p>
+          <p>2. <strong>Owned: CSM-led rollout to ops managers: a dashboard demo in QBRs and renewal calls, starting with the account trialling a competitor, plus a launch email to coordinators.</strong></p>
+          <p>3. <strong>Earned: Pilot customer story: a short case study from the 3 pilot accounts showing completion before and after, shared by CS with other accounts and used in renewal conversations.</strong></p>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Enablement &amp; Assets</h4>
+        <div class="plain">
+          <p>In-app walkthrough (3 screens) and a coordinator launch email</p>
+          <p>A one-page guide to the dashboard for CS and Support</p>
+          <p>A 2-minute demo video for QBRs and product team can join customer calls to support demos.</p>
+          <p>The pilot case study, with completion before and after</p>
+          <p>Talking points for CSMs on renewal calls, focused on the account at risk, as well as direct product support</p>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Ownership, Budget &amp; Timeline</h4>
+        <div class="q">Ownership &amp; budget:</div>
+        <div class="plain">
+          <p>PM (me): owns the launch plan, the pilot decision and post-launch metrics, as well as supports with customer walkthroughs and commercial team enablement.</p>
+          <p>Marketing lead: owns the launch email, in-app walkthrough copy, the pilot case study write-up and CS enablement materials (one-pager and talking points).</p>
+          <p>Designer: owns the in-app walkthrough design and the 2-minute demo video.</p>
+          <p>Engineering lead: owns building the dashboard, the feature flag for the pilot and the 10% holdout, and event tracking.</p>
+          <p>CS lead: owns pilot account recruitment, the QBR and renewal-call rollout (starting with the account trialling a competitor), collecting pilot results for the case study, and briefing support.</p>
+        </div>
+        <p class="a callout">Flag: Marketing isn&#39;t part of the core team (2 engineers, 1 designer, 1 CS lead). If no marketer is available, the PM owns all enablement and launch communications: the launch email, walkthrough copy, the case study, the CS one-pager and talking point</p>
+      </div>
+      <div class="block">
+        <div class="q">Timeline:</div>
+        <div class="steps">
+          <p>Phase 1, beta (weeks 1–4): weeks 1–2 build the dashboard and recruit the 3 pilot accounts; weeks 3–4 run the 2-week A/B test, with a stop check at the end of week 3. Decide at the end of week 4.</p>
+          <p>Phase 2, launch (week 5): roll out to all coordinators, with the in-app walkthrough and launch email live. CSMs demo it to ops managers, starting with accounts up for renewal.</p>
+          <p>Phase 3, post-launch (weeks 5–8+): a 10% holdout for 4 weeks to confirm the lift lasts, publish the pilot case study, and gather coordinator feedback for other features being made (B1, B2 and B3).</p>
+        </div>
+      </div>
+      <div class="block wide">
+        <h4>Success Metrics</h4>
+        <div class="cols-2">
+          <div>
+            <div class="q">Metrics:</div>
+            <div class="nlist">
+              <p>1. End-to-end workflow completion: from 18% to at least 33% in the pilot, and towards 50% after GA.</p>
+              <p>2. Dashboard adoption: at least 70% of coordinators use the dashboard weekly within 30 days of GA.</p>
+              <p>3. Compliance completion time: the average time coordinators spend logging compliance falls from 14.6 minutes to 10 minutes or less within 30 days of GA.</p>
+            </div>
+          </div>
+          <div class="qa">
+            <div><div class="q">Bad signal to watch for:</div><p class="a">Completion rises but compliance quality falls. If more coordinators finish the workflow while compliance audit failures or manager complaints go up, coordinators are rushing through the checks to finish, and the data managers rely on gets worse. That puts the buyers, and the renewals, at risk.</p></div>
+            <div><div class="q">Likely post-launch decision:</div><p class="a callout">Iterate: keep the dashboard and bring B1 (faster compliance form) forward. The trigger: dashboard adoption is at least 70% but the completion lift is under 15 points. If the lift is 15 points or more, double down and roll out B3 and B2 as planned.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Individual insights -->
+<section class="slide" id="s9" aria-label="Individual Insights">
+  <div class="frame center">
+    <div class="eyebrow">Module 6</div>
+    <h2 style="font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1.05;margin-bottom:14px">Individual Insights</h2>
+    <p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+    <div class="in-grid">
+      <div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div><p>- Completing this quickly using AI, but being critical of quite a lot of text and material being produced by Claude to identify what actually works. I think reviewing everything once all the modules were finished helped refine the previous materials and understand where Claude did not work very well. Balancing this AI and human input was the hardest part.<br><br>- As the data came in and we progressed through the modules, I had to pivot and iterate based on the original hypothesis. At first I picked drivers as the key persona, then changed to fleet coordinators as I saw further data on satisfaction, usage etc.</p></div>
+      <div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div><p>Like I added in the frictions, pivoting and iterating based on data was a challenge, as sometimes I do not like changing what I started and have a hard time pivoting, but I think that&#39;s absolutely one of the key things in product management. As I saw the data come in, I could not ignore where my original hypothesis and persona no longer fit, and it reflected a lot of the actual work I have done in my company, so I knew I had to pivot and then I did.</p></div>
+      <div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div><p>I think it was really interesting to see how product management works in bigger companies (I work in a startup), and I will for sure apply some of the learnings in my organisation. One thing that was absolutely key for me was to see how prioritisation of features is done based on value x effort, and what role PM plays in this. This is something I will definitely apply in my work.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide controls">
+  <span class="foot">Product Management Foundations &middot; Final Project</span>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="prev" type="button" aria-label="Previous slide">&larr;</button>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="arrow" id="next" type="button" aria-label="Next slide">&rarr;</button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  var count = document.getElementById('count');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var progress = document.getElementById('progress');
+  var current = 0;
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'dot';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.addEventListener('click', function(){ go(i); });
+    dots.appendChild(b);
+  });
+
+  function go(i){
+    if (i < 0 || i >= slides.length) return;
+    current = i;
+    slides.forEach(function(s, j){
+      var on = j === i;
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) s.scrollTop = 0;
+    });
+    Array.prototype.forEach.call(dots.children, function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    var h = '#' + slides[i].id;
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  prev.addEventListener('click', function(){ go(current - 1); });
+  next.addEventListener('click', function(){ go(current + 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var idx = slides.findIndex(function(s){ return s.id === id; });
+      if (idx > -1) { e.preventDefault(); go(idx); }
+    });
+  });
+
+  function fromHash(){
+    var id = location.hash.slice(1);
+    var idx = slides.findIndex(function(s){ return s.id === id; });
+    return idx > -1 ? idx : 0;
+  }
+  window.addEventListener('hashchange', function(){ go(fromHash()); });
+  go(fromHash());
+})();
+</script>
+</body>
+</html>
